@@ -18,6 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Objects;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -134,6 +135,11 @@ public class GenericStepDefs {
         assertThat(testDataHolder.getPetstoreFindByTagsResponse()).isNotNull();
     }
 
+    @Then("the petstore get pets by status response should not be null")
+    public void thePetstoreGetPetsByStatusResponseShouldNotBeNull() {
+        assertThat(testDataHolder.getPetstoreFindByStatusResponse()).isNotNull();
+    }
+
     @SneakyThrows
     @Given("I added a pet rat to the pet store using the petstore api")
     public void iAddedAPetRatToThePetStoreUsingThePetstoreApi() {
@@ -176,5 +182,21 @@ public class GenericStepDefs {
                 }
             });
         Thread.sleep(2000);
+    }
+
+    @Given("all pets are deleted from the petstore")
+    public void allPetsAreDeletedFromThePetstore() throws ApiException {
+        List<Pet> allPets = petApi.findPetsByStatus("available");
+        List<Pet> pending = petApi.findPetsByStatus("pending");
+        List<Pet> sold = petApi.findPetsByStatus("sold");
+        allPets.addAll(pending);
+        allPets.addAll(sold);
+        allPets.forEach(pet -> {
+            try {
+                petApi.deletePet(Objects.requireNonNull(pet.getId()), null);
+            } catch (ApiException e) {
+                throw new RuntimeException(e);
+            }
+        });
     }
 }
