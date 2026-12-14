@@ -2,8 +2,9 @@ package mb.testframeworks.java.data.test;
 
 import lombok.Getter;
 import lombok.Setter;
-import mb.testframeworks.java.models.analyzer.TotalResponse;
-import mb.testframeworks.java.models.petstore.Pet;
+import mb.demos.openapi.generated.api.client.petstore.analyzer.model.HasAvailableResponse;
+import mb.demos.openapi.generated.api.client.petstore.analyzer.model.TotalResponse;
+import mb.demos.openapi.generated.api.client.petstore.model.Pet;
 
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class TestDataHolder {
     private List<Pet> petstoreFindByStatusResponse;
     private TotalResponse analyzerGetTotalNumberOfPetsWithLabelResponse;
     private TotalResponse analyzerGetTotalNumberOfAvailablePetsResponse;
+    private HasAvailableResponse hasAvailableRatsResponse;
 
     public TestDataHolder(String testEnv) {
         this.testEnv = testEnv;
