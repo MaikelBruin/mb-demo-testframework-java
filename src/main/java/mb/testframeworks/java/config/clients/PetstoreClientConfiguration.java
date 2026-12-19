@@ -27,10 +27,10 @@ public class PetstoreClientConfiguration {
 
     private static final Logger log = LoggerFactory.getLogger(PetstoreClientConfiguration.class);
 
-    @Value("${mb-testframeworks-java.services.petstore-v3.base-url}")
+    @Value("${mb-demo-testframework-java.services.petstore-v3.base-url}")
     private String baseUrl;
 
-    @Value("${mb-testframeworks-java.services.petstore-v3.connection-timeout}")
+    @Value("${mb-demo-testframework-java.services.petstore-v3.connection-timeout}")
     private Integer connectionTimeout;
 
     @Bean

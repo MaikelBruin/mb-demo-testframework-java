@@ -17,10 +17,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class PetstoreAnalyzerClientConfiguration {
 
-    @Value("${mb-testframeworks-java.services.petstore-analyzer-v1.base-url}")
+    @Value("${mb-demo-testframework-java.services.petstore-analyzer-v1.base-url}")
     private String baseUrl;
 
-    @Value("${mb-testframeworks-java.services.petstore-analyzer-v1.connection-timeout}")
+    @Value("${mb-demo-testframework-java.services.petstore-analyzer-v1.connection-timeout}")
     private Integer connectionTimeout;
 
     @Bean

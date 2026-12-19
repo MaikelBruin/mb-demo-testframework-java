@@ -11,10 +11,10 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class WebdriverConfiguration {
 
-    @Value("${mb-testframeworks-java.is-ci}")
+    @Value("${mb-demo-testframework-java.is-ci}")
     private String isCi;
 
-    @Value("${mb-testframeworks-java.webdriver.chromeVersion}")
+    @Value("${mb-demo-testframework-java.webdriver.chromeVersion}")
     private String webdriverChromeVersion;
 
     @Bean(destroyMethod = "quit")
