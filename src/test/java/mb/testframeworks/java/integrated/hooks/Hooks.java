@@ -25,7 +25,7 @@ public class Hooks {
     @Value("${spring.profiles.active}")
     private String testEnv;
 
-    @Value("${mb-testframeworks-java.is-ci}")
+    @Value("${mb-demo-testframework-java.is-ci}")
     private boolean isCi;
 
     public Hooks(SoftAssertions softly, TestDataHolder testDataHolder, RemoteWebDriver driver) {

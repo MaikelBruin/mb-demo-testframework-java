@@ -10,7 +10,7 @@ logging:
   level:
     mb.testframeworks: info
 
-mb-testframeworks-java:
+mb-demo-testframework-java:
   is-ci: ${IS_CI}
   webdriver:
     chromeVersion: ${CHROME_VERSION}
