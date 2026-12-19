@@ -18,6 +18,7 @@ A reference test automation framework for API and UI testing, built to the same 
 - **CI/CD**: unit and integration suites run as separate jobs on every push to `main` and `feat/**`, and JUnit reports are published as GitHub checks.
 - **Reporting**: Allure results for Cucumber and JUnit.
 
+
 ## Tech stack
 
 | Area | Tools |
